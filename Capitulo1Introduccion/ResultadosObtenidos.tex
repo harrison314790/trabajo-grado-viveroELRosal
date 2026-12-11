@@ -1,0 +1,29 @@
+\section{Resultados Obtenidos}
+
+El propósito del proyecto no fue solo entregar un software funcionando, sino lograr que el vivero pudiera tomar mejores decisiones de producción con lo que ya tenía: sus propios datos. A continuación se describen los productos y beneficios que se obtuvieron, asociados a cada uno de los objetivos específicos que les dieron origen.
+
+\subsection{Caracterización del proceso y estructuración de los datos}
+
+Como resultado del levantamiento y la preparación de la información, se obtuvo una base de datos limpia y organizada que reunió el historial de ventas y los ciclos productivos del croto y la sanseviera. Esta base fue el insumo sobre el que se construyeron todos los modelos del sistema y dejó documentada, de forma estructurada, información que antes vivía dispersa en hojas de cálculo y en la experiencia del personal.
+
+\subsection{Módulo de proyección de producción}
+
+Se obtuvo el modelo de proyección en funcionamiento, capaz de generar recomendaciones de cuánto producir de cada variante y presentación y con cuánta anticipación hacerlo, a partir del historial de ventas, los ciclos de la cadena reproductiva y la estacionalidad de la demanda.
+
+Junto con él se habilitó un canal de proyecciones para los vendedores externos. Los vendedores externos eran quienes más plantas movían y muchas veces sabían con anticipación cuánto iban a vender, pero esa información no llegaba de forma estructurada al área de producción. A través de este canal pudieron ingresar sus estimaciones directamente al sistema, y esas estimaciones se sumaron al resultado del modelo como un ajuste posterior, de modo que la proyección final reflejara tanto el comportamiento histórico aprendido por el modelo como el conocimiento anticipado del equipo comercial.
+
+\subsection{Módulo de inventario de plantas madre}
+
+Se obtuvo un módulo de inventario integrado al ERP, enfocado en el registro histórico de la productividad de las plantas madre de las especies piloto. Permitió al área de producción consultar cuántos esquejes había generado cada planta madre a lo largo del tiempo, identificar patrones de productividad y detectar caídas que ameritaran revisión. No fue un módulo predictivo ni reemplazó el inventario comercial, sino una herramienta de control y trazabilidad descriptiva que complementó el módulo de proyecciones.
+
+Como parte de este módulo, el sistema generó informes y gráficas de seguimiento con información como la evolución del inventario, el comportamiento de las ventas frente a lo proyectado y las especies con mayor variación en la demanda, visibles dentro del ERP, de modo que tanto el área de producción como la gerencia pudieran tomar decisiones con más contexto.
+
+\subsection{Evaluación del desempeño del sistema}
+
+Más allá de entregar el modelo funcionando, se demostró su aporte. Para ello se compararon las proyecciones del modelo contra lo que realmente se había vendido en periodos pasados, usando métricas estándar como el MAPE, el MAE y el RMSE, lo que permitió mostrar con números que el sistema proyectaba mejor que el método anterior de promedios manuales.
+
+\subsection{Resultados transversales}
+
+El resultado de negocio que justificó todo el proyecto fue la reducción de pérdidas por sobreproducción. Si bien su medición exacta solo se podrá valorar plenamente cuando el sistema lleve más tiempo en operación, el modelo se diseñó para que, desde el primer ciclo de proyección, el vivero produjera cantidades más cercanas a lo que realmente iba a vender, reduciendo las plantas que terminaban creciendo de más sin que nadie las comprara.
+
+Finalmente, como entregable del trabajo de grado se produjo la documentación técnica del sistema: cómo estaba diseñado el modelo de datos, cómo funcionaban los módulos, cómo se entrenó y validó el modelo predictivo y cómo utilizarlo, de modo que el sistema pudiera mantenerse y mejorarse una vez terminada la pasantía.

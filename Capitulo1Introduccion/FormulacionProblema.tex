@@ -1,0 +1,36 @@
+\section{Formulación del Problema}
+
+\subsection{Descripción del Problema}
+
+En el Vivero El Rosal la planificación de producción se hacía mediante una tabla visual que la persona encargada construía a mano, cruzando tres elementos: la venta del mes vencido, el tiempo que la planta tardaba en la cadena reproductiva y un margen de error definido por la experiencia. Ese margen rondaba los 8 días, y se tomaba como regla que, si una planta pasaba más de 15 días sin trasplante, toda la producción se atrasaba.
+
+Aunque este proceso tenía una lógica establecida y daba resultados aceptables en condiciones normales, arrastraba varias limitaciones importantes. Toda la planificación dependía del conocimiento y la disponibilidad de una sola persona, lo que suponía un riesgo operativo si esa persona faltaba. La información vivía en hojas de cálculo y no quedaba registrada en el sistema, de modo que era difícil hacer seguimiento histórico o aprender de las decisiones pasadas. Además, ajustes puntuales como la agrupación de esquejes por presentación ---por ejemplo, los crotos que necesitan combinar dos esquejes en una sola bolsa--- o el manejo de los picos atípicos de demanda quedaban al criterio del momento, sin documentarse ni incorporarse a un modelo replicable.
+
+Todo esto tenía consecuencias concretas. Algunas plantas se quedaban en el inventario más tiempo del previsto sin lograr venderse, creciendo hasta superar las presentaciones comerciales que manejaba el vivero, lo que complicaba su venta y generaba pérdidas. En otras ocasiones, durante las temporadas de alta demanda, el vivero no alcanzaba a responder a tiempo y dejaba clientes sin atender. La ausencia de un sistema que cruzara automáticamente el historial de ventas, los ciclos de producción por presentación, la estacionalidad y las proyecciones de los vendedores externos reducía la capacidad de anticipación y obligaba al equipo a operar de forma reactiva en lugar de planificada.
+
+A partir de esa situación se planteó la siguiente pregunta de investigación:
+
+\begin{quote}
+\textit{¿Cómo sistematizar la planificación de producción en el Vivero El Rosal, mediante un sistema de apoyo a la toma de decisiones que genere recomendaciones de producción por especie y presentación comercial, con el fin de reducir las pérdidas por sobreproducción, optimizar el uso de los recursos y dar trazabilidad a un proceso que dependía del criterio individual?}
+\end{quote}
+
+\subsection{Árbol de Problemas}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth, height=0.85\textheight, keepaspectratio]{{imagenes/arbol de problema}.png}
+    \caption{Árbol de problemas -- Vivero El Rosal}
+    \label{fig:arbol_problema}
+    \par\vspace{3pt}
+    {\footnotesize\textit{Fuente: Elaboración propia.}}
+\end{figure}
+
+\subsection{Definición del Problema}
+
+El proyecto resultó abordable dentro del contexto de una pasantía de ocho meses, pues el Vivero El Rosal contaba con más de diez años de datos históricos de ventas, lo que significaba que la información necesaria para construir el sistema existía y estaba disponible. A esto se sumó que la persona encargada de las proyecciones ya tenía una metodología establecida, que sirvió como punto de partida para comprender la lógica del negocio. Para mantener el alcance manejable dentro del tiempo disponible, el trabajo se desarrolló como una prueba piloto sobre dos especies representativas: el croto, con tres variantes y tres presentaciones cada una, y la sanseviera, con dos variantes y dos presentaciones cada una; un conjunto acotado que permitió construir un sistema robusto y replicable al resto de especies del vivero en el futuro.
+
+Más allá de su viabilidad, la propuesta aportó un valor diferencial al sistematizar y enriquecer un proceso que dependía del criterio de una sola persona y vivía en hojas de cálculo visuales. No se trató únicamente de predecir cuánto se iba a vender, sino de combinar esa predicción con los ciclos de la cadena reproductiva, las particularidades de cada presentación comercial, la estacionalidad de la demanda y las estimaciones de los vendedores externos, integrando todas esas variables en una única herramienta replicable, trazable y disponible para todo el equipo, con un nivel de anticipación que antes no existía en la operación. Ese aporte cobró más sentido al considerar que, en el sector de los viveros ornamentales en Colombia, el uso de herramientas de ciencia de datos para la planificación de producción es prácticamente inexistente: la mayoría de estas empresas siguen operando con métodos manuales, hojas de cálculo e intuición del personal, lo que representa una brecha tecnológica clara que este proyecto buscó cerrar al aplicar modelos de análisis de datos a un contexto donde no se habían explorado antes.
+
+El alcance se mantuvo concreto y delimitado, concentrado en la planificación de producción de las dos especies piloto, con el propósito de determinar cuánto producir, en qué presentación y con qué anticipación para cubrir la demanda esperada en cada temporada sin generar excedentes. Así, quedaron por fuera la gestión comercial, la logística de despachos y los demás procesos del vivero. Durante el desarrollo se respetaron los principios éticos propios del ejercicio profesional en ingeniería de sistemas, dado que los datos utilizados eran registros internos de la empresa, empleados exclusivamente con fines de mejora operativa y con el consentimiento de la organización; el sistema no reemplazó el juicio humano, sino que lo apoyó, manteniendo a las personas como responsables de las decisiones finales, y contribuyó a la sostenibilidad del negocio, con un impacto positivo en la estabilidad laboral del personal.
+
+Por último, el problema tenía un impacto económico directo y medible. Las pérdidas por sobreproducción, el desperdicio de agua, espacio y mano de obra, y los episodios de demanda insatisfecha eran situaciones que el vivero enfrentaba, a lo que se añadía el riesgo operativo de depender del conocimiento de una sola persona para todo el proceso de planificación. Contar con recomendaciones de producción sistematizadas, basadas en datos históricos reales y trazables en el sistema, le permitió a la empresa tomar mejores decisiones, reducir costos, responder con mayor agilidad y dar continuidad al proceso aun cuando cambiara el personal encargado.

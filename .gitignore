@@ -1,0 +1,18 @@
+# Archivos temporales de compilación LaTeX
+_temp_latex/
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.tmp
+
+# PDF de vista previa
+main_vista_previa.pdf
+EOF

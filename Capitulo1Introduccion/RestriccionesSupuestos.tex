@@ -1,0 +1,37 @@
+\section{Restricciones y Supuestos}
+
+\subsection{Restricciones}
+
+Las restricciones fueron las limitaciones reales que enmarcaron el proyecto y sobre las cuales no hubo control directo.
+
+\begin{itemize}
+
+    \item El tiempo de desarrollo estuvo limitado al periodo de pasantía, de ocho meses. Esto implicó diseñar el sistema con un alcance ejecutable dentro de ese tiempo, priorizando las funcionalidades de mayor impacto para la operación del vivero y dejando fuera cualquier desarrollo que excediera ese marco.
+
+    \item El sistema se desarrolló exclusivamente como un módulo integrado al ERP que el vivero tenía en producción. Las decisiones de diseño y tecnología debieron ser compatibles con la arquitectura existente del ERP, sin apartarse de ella.
+
+    \item La precisión de las proyecciones dependía directamente de la calidad de los datos históricos disponibles en el ERP. Como existían más de diez años de registros, el proceso de limpieza y preparación de datos resultó extenso, pues hubo que tratar inconsistencias, datos faltantes y valores atípicos antes de entrenar los modelos; ese proceso fue indispensable para garantizar resultados confiables.
+
+    \item El proyecto no abarcó la modificación de los módulos existentes del ERP relacionados con ventas, facturación, compras ni gestión de personal. Cualquier integración con esos módulos se limitó a la lectura de datos, sin alterar su funcionamiento.
+
+    \item El desarrollo se realizó en el contexto de una pasantía universitaria, por lo que los recursos tecnológicos disponibles fueron los que proveía la empresa. No se contempló la adquisición de licencias de software comercial de alto costo para el motor de predicción, de modo que se trabajó con herramientas open source como SARIMA (de la librería Statsmodels) y XGBoost, ambas de uso libre.
+
+\end{itemize}
+
+\subsection{Supuestos}
+
+Los supuestos fueron las condiciones que se dieron por verdaderas para que el proyecto pudiera ejecutarse correctamente.
+
+\begin{itemize}
+
+    \item Se asumió que el ERP del vivero se mantendría estable y operativo durante los ocho meses de pasantía, permitiendo el desarrollo e integración de los módulos sobre la plataforma existente.
+
+    \item Se asumió que el acceso a la base de datos del ERP se mantendría disponible durante todo el periodo de desarrollo, permitiendo consultar los registros de ventas, inventario y producción necesarios para alimentar el modelo.
+
+    \item Se asumió que el personal administrativo y de producción encargado de la planificación estaría disponible para participar en las sesiones de levantamiento de información y para validar los resultados del sistema, ya que su conocimiento del negocio era indispensable para parametrizar correctamente los ciclos de la cadena reproductiva y las presentaciones comerciales.
+
+    \item Se asumió que los vendedores externos estarían dispuestos a reportar sus estimaciones de venta al sistema, dado que esa información se sumaría al resultado del modelo como un ajuste posterior.
+
+    \item Se asumió que los datos de ciclos de la cadena reproductiva y presentaciones comerciales de las especies piloto podrían levantarse con el personal técnico y administrativo del vivero al inicio del proyecto, ya que parte de ese conocimiento estaba en la experiencia del equipo y no se encontraba completamente sistematizado en el ERP.
+
+\end{itemize}

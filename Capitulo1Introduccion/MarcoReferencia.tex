@@ -1,0 +1,125 @@
+\section{Marco de Referencia}
+
+\subsection{Marco Teórico}
+
+\subsubsection{Teoría de Sistemas}
+
+El Vivero El Rosal no era ajeno a los cambios que exige el entorno empresarial actual. Aunque ya hacía proyecciones de producción, estas se elaboraban de forma manual y con información incompleta, lo que las volvía poco confiables. La teoría de sistemas plantea que cualquier sistema, para sobrevivir, debe evolucionar con el tiempo y adaptarse a las condiciones que lo rodean \cite{vonbertalanffy1969}. Un vivero que seguía planificando con promedios en una hoja de cálculo, mientras el mercado se volvía más exigente, estaba dejando de evolucionar.
+
+Las consecuencias de no hacerlo no se quedaban solo en el área de producción. Cuando había pérdidas por sobreproducción, se afectaba la rentabilidad del negocio, la capacidad de pago al personal, la disponibilidad de recursos para nuevos ciclos de siembra y, al final, la competitividad de la empresa frente a otros proveedores. Todo estaba conectado. Por eso el proyecto buscó integrar las variables que operaban por separado ---las ventas, los ciclos de la cadena reproductiva y la estacionalidad de la demanda--- en un sistema que las cruzara automáticamente y generara proyecciones más precisas. Esa necesidad se confirmó en conversaciones con el ingeniero encargado, el director administrativo y el personal de producción del vivero, donde se identificaron las falencias del proceso y se definió la dirección del sistema.
+
+\subsubsection{Teoría de Restricciones (TOC)}
+
+La Teoría de Restricciones, desarrollada por Eliyahu Goldratt, propone que en todo sistema productivo existe al menos un cuello de botella que limita el rendimiento del conjunto \cite{goldratt1984}. Identificar y atacar ese cuello de botella es la forma más eficiente de mejorar el sistema completo sin intervenir todo a la vez. En el Vivero El Rosal ese cuello de botella estaba en la planificación: el personal no sabía con precisión cuándo ni cuánto sembrar, y esa incertidumbre se propagaba a toda la operación. El sistema desarrollado atacó directamente esa restricción, poniendo las proyecciones a disposición con anticipación, más precisas y listas para revisar, en lugar de que una persona tuviera que calcular a mano cuántas plantas necesitaría para dentro de tres meses.
+
+\subsubsection{Sistemas de Apoyo a la Toma de Decisiones (DSS)}
+
+Un DSS es una herramienta de software que toma la información que ya existe en la empresa, la organiza y la presenta de forma que sea más fácil entender qué está pasando y encontrar una mejor solución \cite{turban2007}. No decide por nadie, pero reduce la incertidumbre antes de decidir. El vivero contaba con un ERP que registraba ventas, inventario y facturación, pero ese sistema no estaba pensado para analizar esa información y proyectar lo que venía. El módulo desarrollado hizo exactamente eso: tomó los datos guardados en el ERP y los convirtió en proyecciones de producción, de modo que planificar se volviera más rápido, más informado y menos dependiente del criterio de una sola persona.
+
+\subsubsection{Gestión de Inventario}
+
+Gestionar el inventario es saber qué hay, cuánto hay y dónde está, para no quedarse sin producto cuando se necesita ni acumular de más cuando no se vende. En un negocio de productos físicos comunes eso es manejable, porque lo que entra al inventario se queda igual hasta que se vende. En un vivero no funciona así: las plantas crecen, cambian de tamaño y, si no se venden a tiempo, pasan de una presentación a otra. Una planta que debía venderse en bolsa 8 y no se vendió, semanas después ya estaba en bolsa 10, con otro precio y otra categoría, lo que generaba inconsistencias que nadie medía bien. En este proyecto, el módulo de inventario se enfocó en el seguimiento de plantas madre como estadística histórica de producción, para registrar cuántos esquejes generaba cada planta madre en distintos periodos, identificar tendencias de productividad y detectar caídas. No fue un módulo predictivo, sino una herramienta de control y trazabilidad que complementó el módulo de proyecciones.
+
+\subsubsection{Limitaciones del Modelado de Propagación Vegetativa}
+
+En el levantamiento inicial se contempló incluir el factor de reproducción vegetativa ---los esquejes producidos por las plantas madre--- como variable predictiva del modelo. Sin embargo, tras consultarlo con el área de producción, se concluyó que esa variable era altamente inestable: el número de esquejes viables por planta madre podía oscilar entre cinco y veinte en condiciones similares, según factores ambientales como exposición solar, lluvia y fertilización que el sistema no podía controlar ni medir. Por eso se decidió excluir el factor de reproducción del modelo de proyección, ya que una variable tan volátil habría generado pronósticos imprecisos. En su lugar, el sistema registró un histórico de producción de plantas madre como estadística descriptiva, útil para identificar patrones a largo plazo, y el modelo predictivo se concentró en variables estables como el historial de ventas, los ciclos de producción y la estacionalidad.
+
+\subsubsection{Ciencia de Datos Aplicada a la Agricultura}
+
+La ciencia de datos lleva varios años entrando en sectores donde antes todo se decidía por experiencia, y la agricultura es uno de los que más ha cambiado con ello. Analizar años de datos de ventas, clima, ciclos productivos y comportamiento del mercado para anticipar lo que viene le da a las empresas una ventaja enorme frente a las que siguen adivinando. En Colombia ya había ejemplos funcionando: los ingenios azucareros del Valle del Cauca usaban machine learning para predecir cosecha y organizar maquinaria, y la floricultura de exportación de la Sabana de Bogotá empleaba modelos de predicción para planificar sus envíos. Fuera del país, Royal FloraHolland, la subasta de flores más grande del mundo, usa aprendizaje automático para manejar el flujo de millones de flores al día \cite{afanador2022}. En el sector de viveros ornamentales en Colombia, sin embargo, la mayoría de empresas seguían planificando como hace veinte años, con promedios simples e intuición; no porque la tecnología no sirviera, sino porque nadie la había traído a ese contexto. Esa fue la brecha que este proyecto buscó cerrar, con el Vivero El Rosal como punto de partida.
+
+\subsection{Estado del Arte}
+
+Para entender qué existía en el mercado y en la academia en relación con el problema del vivero, se revisaron cuatro categorías: ERP agrícolas generales, software especializado para viveros, plataformas de pronóstico de demanda y proyectos académicos de ciencia de datos aplicados a la agricultura.
+
+\subsubsection{ERP Agrícolas Generales}
+
+Los ERP agrícolas más usados en el mundo ---como Trimble Ag Software, FarmERP, Cropwise de Syngenta y Climate FieldView de Bayer--- están diseñados para agricultura mecanizada a gran escala, medida en hectáreas y gestionada con maquinaria pesada. Ninguno modela la propagación vegetativa, las presentaciones múltiples por especie ni los ciclos de crecimiento de un vivero ornamental. En Colombia, la opción más conocida es AgroWin de Insoft Ltda., con buena localización fiscal para el mercado colombiano, pero orientado a la gestión contable y administrativa de fincas tradicionales, sin ningún módulo de pronóstico estadístico.
+
+\subsubsection{Software Especializado para Viveros}
+
+Existe un ecosistema maduro de software específico para viveros, pero concentrado en Norteamérica y Europa. Entre las soluciones más destacadas estaban Mprise Agriware 365 (Países Bajos, sobre Microsoft Dynamics 365), la única que modela explícitamente tasas de germinación, plantas madre y unidades por esqueje; HortiBench (Europa), con un módulo de optimización con inteligencia artificial que es conceptualmente lo más cercano a un DSS real; y Picas y SBI Software (Norteamérica), con más de treinta años en el mercado manejando propagación, presentaciones múltiples y forecasting. En español existían Galdón ERP Semilleros y Viverum (ambos de España). El problema era común a todas: estaban diseñadas para el mercado europeo o norteamericano, no tenían operación en Colombia, sus costos de implementación iban de USD~30.000 a USD~100.000 y ninguna contemplaba la localización fiscal colombiana. La única solución colombiana cercana era WebFlor de Redesis SAS (Bogotá), que manejaba plantas madre, esquejes y proyecciones, pero estaba pensada para el clúster floricultor exportador de la Sabana, no para un vivero ornamental en contenedor para mercado nacional como El Rosal.
+
+\subsubsection{Plataformas de Pronóstico de Demanda}
+
+Las plataformas líderes ---SAP Integrated Business Planning, Kinaxis, Blue Yonder y Oracle Demand Management--- eran técnicamente muy robustas, pero con costos anuales desde USD~250.000 hasta varios millones, diseñadas para manufactura industrial y sin casos de uso documentados en floricultura. La opción más accesible para el contexto colombiano era Datup (Bogotá, 2019), una startup que integra más de 200 variables externas en sus modelos, con clientes como Juan Valdez y Comfandi, aunque tampoco incorporaba lógica biológica viverista. Para desarrollo a la medida, herramientas open source como Prophet (Meta), la suite Nixtla con StatsForecast y NeuralForecast, y la librería Darts ofrecían capacidades equivalentes a las comerciales a costo cero \cite{taylor2018}.
+
+\subsubsection{Ciencia de Datos Aplicada a la Agricultura y Floricultura}
+
+En la literatura académica, el uso de machine learning para pronóstico agrícola está bien documentado. Schwarz y Sauer (2022) demostraron en horticultura alemana que XGBoost superó a los métodos estadísticos clásicos (ARIMA y Holt-Winters) en 14 de 15 comparaciones \cite{schwarz2022}. Chen, Lin y Pai (2024) aplicaron redes LSTM a precios de flores en subastas de Taiwán, con errores inferiores al 13\% \cite{chen2024}. Falatouri et al. (2022) concluyeron que LSTM funciona mejor para demanda estable, mientras que SARIMA es más efectivo cuando la estacionalidad es fuerte y hay variables externas disponibles \cite{falatouri2022}. En Colombia, el referente metodológico más cercano fue el trabajo de Afanador et al. (2022) de la Pontificia Universidad Javeriana, que combinó redes neuronales para pronóstico de demanda con programación lineal para planeación de producción en una panificadora, logrando un 17\% más de utilidad y un 6\% menos de costos \cite{afanador2022}; aunque no era floricultura, su arquitectura era prácticamente la misma que se adoptó en este proyecto.
+
+\begin{landscape}
+\small
+\begin{longtable}{p{3.2cm} p{2.8cm} p{1.8cm} p{2.5cm} p{2.2cm} p{4cm}}
+\caption{Comparación de soluciones tecnológicas existentes}
+\label{tab:estadoarte} \\
+\toprule
+\textbf{Solución} & \textbf{Tipo} & \textbf{Pronóstico} & \textbf{Variables biológicas} & \textbf{Aplica a viveros} & \textbf{Limitación principal} \\
+\midrule
+\endfirsthead
+\multicolumn{6}{c}{\textit{Continuación de la Tabla \ref{tab:estadoarte}}} \\
+\toprule
+\textbf{Solución} & \textbf{Tipo} & \textbf{Pronóstico} & \textbf{Variables biológicas} & \textbf{Aplica a viveros} & \textbf{Limitación principal} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+AgroWin (Colombia) & ERP agrícola & No & No & No & Solo gestión contable \\
+\midrule
+FarmERP (Global) & ERP agroindustrial & Parcial & Parcial & No & Mínimo 300 acres \\
+\midrule
+Mprise Agriware 365 (Europa) & ERP viveros & Sí & Sí & Sí & USD~30K+; sin presencia en Colombia \\
+\midrule
+HortiBench (Europa) & DSS viveros & Sí & Sí & Sí & Sin cobertura en Latinoamérica \\
+\midrule
+Picas / SBI Software (EE.\,UU.) & ERP viveros & Sí & Sí & Sí & Solo en inglés; precio prohibitivo \\
+\midrule
+Galdón / Viverum (España) & ERP viveros & Limitado & Sí & Sí & Adaptado a normativa española \\
+\midrule
+WebFlor -- Redesis (Colombia) & ERP floricultura & Sí & Sí & Parcial & Solo flor cortada de exportación \\
+\midrule
+SAP IBP / Kinaxis (Enterprise) & Pronóstico enterprise & Sí & No & No & USD~250K--1M+ por año \\
+\midrule
+Datup (Colombia) & Pronóstico & Sí & No & Adaptable & Sin lógica biológica integrada \\
+\midrule
+Prophet / Nixtla / Darts (Open source) & Pronóstico & Sí & Adaptable & Adaptable & Requiere desarrollo propio \\
+\midrule
+Afanador et al. (2022) (Colombia) & Académico & Sí (ML) & No & No & Contexto de panadería; diferente dominio \\
+\end{longtable}
+\par\vspace{3pt}
+{\footnotesize\textit{Fuente: Elaboración propia.}}
+\end{landscape}
+
+Tras revisar el panorama completo, quedó clara una brecha que ninguna solución cubría de forma simultánea: un sistema accesible para una pyme colombiana, en español y con localización local, que sistematizara la planificación de producción de un vivero ornamental incorporando el historial de ventas, los ciclos productivos por presentación y la estacionalidad propia del Valle del Cauca, integrado al ERP de la empresa y con un módulo de seguimiento de plantas madre. Las herramientas más cercanas funcionalmente (Mprise Agriware, HortiBench, Picas) no estaban disponibles en Colombia y tenían costos inalcanzables; las opciones colombianas (AgroWin, Datup) no se enfocaban en la lógica de un vivero ornamental; y la única con orientación a floricultura (WebFlor) estaba hecha para flor cortada de exportación. Esa intersección vacía fue la que este proyecto vino a llenar.
+
+\subsection{Marco Conceptual}
+
+A continuación se definen los conceptos clave que se emplearon a lo largo del trabajo.
+
+\textbf{Cadena reproductiva.} Es la secuencia que sigue una planta desde su origen en el semillero hasta convertirse en producto terminado. Conecta cada etapa de crecimiento con su tiempo estimado en una presentación específica: un croto, por ejemplo, empieza como esqueje en el semillero, pasa a matera 14 y luego se trasplanta a bolsa 14 para venta. Conocer los tiempos de cada eslabón fue esencial para que el sistema anticipara con cuántas semanas o meses de antelación debía iniciarse la producción.
+
+\textbf{Margen de error en producción.} Es el rango de tolerancia que el área de producción consideraba aceptable entre el tiempo estimado de crecimiento y el real. En el vivero rondaba los 8 días; si una planta superaba los 15 días de retraso, toda la cadena se atrasaba. El sistema incorporó ese margen como parámetro al calcular las proyecciones.
+
+\textbf{Picos atípicos de demanda.} Son eventos puntuales en los que la venta de una especie o presentación sube mucho frente al promedio histórico, por pedidos especiales o temporadas no recurrentes. Como podían distorsionar los modelos, en la fase de limpieza se usó la distribución normal para identificar y suavizar esos valores atípicos.
+
+\textbf{Vivero ornamental.} Más que un lugar donde se venden plantas, es una empresa de producción donde conviven decenas o cientos de especies, cada una con sus tiempos de crecimiento, cuidados y compradores. El Vivero El Rosal opera bajo esa lógica desde 1990, produciendo plantas ornamentales nativas, exóticas, palmeras, frutales, cactus y bonsáis para clientes que van desde mayoristas hasta compradores particulares.
+
+\textbf{Presentación comercial.} Designa el tamaño en que una planta se ofrece al mercado, determinado por el diámetro del contenedor o bolsa (bolsa 8, 10, 12, donde el número son los centímetros). Cada presentación implica un tiempo de producción, un precio y, a menudo, un segmento de cliente distinto. Si una planta en bolsa 8 no se vendía a tiempo, seguía creciendo y pasaba sola a bolsa 10, cambiando de categoría sin que nadie lo registrara.
+
+\textbf{Ciclo de crecimiento.} Es el tiempo que tarda una planta en estar lista para venderse en una presentación específica, y varía según la especie y la presentación. Conocerlo con precisión permitió cruzar la disponibilidad futura de producto con la demanda esperada.
+
+\textbf{Factor de reproducción vegetal.} Es el promedio de plantas nuevas que se obtienen de una planta madre por esquejes. Por su alta variabilidad (entre cinco y veinte esquejes viables según el ambiente), no se usó como variable predictiva, sino que se registró como estadística histórica en el módulo de inventario.
+
+\textbf{Planta madre.} Es la planta que el vivero conserva no para vender, sino para sacar esquejes de ella. El sistema registró su productividad histórica como estadística de control, para detectar caídas de productividad.
+
+\textbf{Estacionalidad de la demanda.} Es el comportamiento repetitivo de las ventas a lo largo del año. En el vivero, algunas plantas se vendían con mucha más intensidad en ciertos meses, por temporadas de jardinería, fechas comerciales y el clima del Valle del Cauca. Anticipar esos patrones fue crítico, porque la producción debe iniciarse semanas o meses antes del pico.
+
+\textbf{Serie de tiempo.} Es un registro de datos ordenados en el tiempo, como las ventas de una especie mes a mes. Las series construidas a partir del historial del ERP fueron la base de todos los modelos de proyección.
+
+\textbf{Modelo predictivo.} Es un algoritmo que aprende de la historia para proyectar el futuro. Integró el historial de ventas por especie y presentación, los ciclos de la cadena reproductiva y los patrones estacionales, y generó recomendaciones de cuánto producir; las proyecciones de los vendedores externos se sumaron como ajuste posterior, no como entrada.
+
+\textbf{SARIMA.} Es uno de los modelos estadísticos más usados en predicción de demanda, especialmente cuando los datos muestran patrones cíclicos en ciertas épocas del año. Su diseño para capturar la variación estacional lo hizo útil para este proyecto.
+
+\textbf{ERP.} El vivero contaba con un ERP en producción, sobre el cual se integraron los módulos desarrollados. Esto permitió consultar directamente el historial de ventas e inventario, con registros acumulados que sirvieron de base para el modelo.
+
+\textbf{Aprendizaje automático (machine learning).} Es una forma de hacer que un programa aprenda patrones por sí solo a partir de datos. En este proyecto se evaluó el uso de modelos como XGBoost, que funciona bien cuando muchas variables influyen a la vez en el resultado, como ocurre con la demanda de plantas \cite{schwarz2022}.

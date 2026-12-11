@@ -1,0 +1,61 @@
+El desarrollo de este trabajo no se apoyó en una sola forma de trabajar, sino en la combinación de varias que cumplieron funciones distintas. Hubo una metodología de investigación que definió el tipo de trabajo, una de desarrollo de software que guió la construcción de los módulos, una de gestión que organizó las actividades a lo largo de la pasantía y unas metodologías específicas propias del trabajo con datos. Esta mezcla respondió a que el proyecto no se redujo a programar una herramienta, sino que partió de un problema real de una empresa, integró conocimiento de varias áreas y debió terminar en un producto funcional y validado.
+
+\section{Metodología de Investigación}
+
+Este trabajo correspondió a una investigación aplicada. No pretendió producir teoría nueva, sino tomar conocimiento ya existente ---modelos de series de tiempo, técnicas de aprendizaje automático y los principios de los sistemas de apoyo a la toma de decisiones--- y ponerlo a resolver un problema concreto dentro de la operación del Vivero El Rosal. La meta no fue ampliar la frontera del conocimiento, sino convertir una necesidad puntual del vivero en una solución cuyo valor pudiera medirse.
+
+Para situar el nivel de madurez del producto al finalizar la pasantía se utilizaron los niveles de madurez tecnológica (TRL, por sus siglas en inglés), una escala de nueve niveles que va desde la idea inicial hasta el uso real en operación. El proyecto partió de un TRL 2--3, donde el concepto ya estaba formulado y se había confirmado que respondía a una necesidad real, y se llevó hasta aproximadamente un TRL 6--7, donde el sistema operó integrado al entorno real del vivero, validado con sus propios datos históricos. El hecho de que el sistema se construyera sobre datos reales de la empresa, se integrara a su ERP operativo y entregara recomendaciones utilizables por el área de producción confirmó que el producto generó valor concreto y no se quedó en un ejercicio teórico.
+
+\section{Metodología de Desarrollo de Software}
+
+Para construir los módulos hizo falta una forma de trabajar que se acomodara a las condiciones reales del proyecto: un tiempo limitado a ocho meses, unos requisitos que no estaban completamente definidos al comienzo ---y que se fueron afinando en conversaciones con el equipo del vivero--- y la necesidad de validar resultados de forma progresiva con datos reales. Con ese contexto se analizaron tres enfoques antes de decidir cuál seguir.
+
+La Tabla~\ref{tab:metodologias} presenta los criterios de comparación de los tres enfoques considerados.
+
+\begin{table}[H]
+\centering
+\caption{Comparación de metodologías de desarrollo de software}
+\label{tab:metodologias}
+\small
+\begin{tabular}{p{4.5cm} p{2.8cm} p{2.2cm} p{3.5cm}}
+\toprule
+\textbf{Criterio} & \textbf{Cascada} & \textbf{XP} & \textbf{Iterativo e Incremental} \\
+\midrule
+Adaptación a cambios en requisitos & Baja & Alta & Alta \\
+\midrule
+Adecuado para trabajo individual & Sí & No & Sí \\
+\midrule
+Entrega incremental de resultados & No & Sí & Sí \\
+\midrule
+Validación continua con el usuario & No & Sí & Sí \\
+\midrule
+Documentación generada & Alta & Moderada & Moderada \\
+\midrule
+Adecuación para proyectos con datos & Parcial & Parcial & Alta \\
+\bottomrule
+\end{tabular}
+\par\vspace{3pt}
+{\footnotesize\textit{Fuente: Elaboración propia.}}
+\end{table}
+
+El \textbf{modelo en cascada} funciona de forma secuencial: primero se cierran los requisitos, luego el diseño, después la implementación y al final las pruebas. Aunque produce buena documentación y es ordenado, su rigidez no encajaba con este proyecto, ya que buena parte de los requisitos ---especialmente los relacionados con los ciclos de la cadena reproductiva y las presentaciones comerciales--- solo se aclararon en conversaciones con el personal del vivero durante el desarrollo.
+
+\textbf{XP} (\textit{Extreme Programming}) es una metodología ágil que pone el foco en la calidad del código, las pruebas constantes y las entregas en ciclos cortos. Sus prácticas de integración frecuente y retroalimentación continua son valiosas, pero está diseñada para equipos de programadores y para proyectos donde los requisitos cambian muy rápido; para un trabajo desarrollado por un único pasante resultaba más de lo necesario.
+
+El \textbf{modelo iterativo e incremental} permite armar el sistema por partes funcionales que se van sumando una tras otra, refinando los requisitos y validando cada pieza antes de continuar. Este enfoque permitió entender el negocio de a poco, entregar primero un módulo funcional ---por ejemplo, la proyección de una sola presentación--- y ampliarlo progresivamente, probando cada avance con datos reales antes de seguir.
+
+Por estas razones se adoptó el \textbf{desarrollo iterativo e incremental} como metodología base, complementado con prácticas ágiles puntuales como las iteraciones cortas y la validación continua con el usuario. Conviene precisar que Scrum no se consideró aquí una metodología de desarrollo de software, sino un marco de trabajo (\textit{framework}) ágil orientado a la gestión del trabajo en equipo; por ello, los elementos de gestión se trataron de forma separada en la sección siguiente. Adicionalmente, el proyecto tuvo una naturaleza interdisciplinar: abordó un problema del dominio agrícola y comercial desde la ingeniería de sistemas, integrando el conocimiento técnico y administrativo del vivero con la lógica computacional del sistema.
+
+\section{Metodología de Gestión de Actividades}
+
+Para organizar y dar seguimiento al trabajo a lo largo de la pasantía se adoptó \textbf{Kanban}, una metodología de gestión visual que permite controlar el flujo de tareas mediante un tablero dividido en columnas según su estado: por hacer, en progreso, en validación y terminado. Kanban se ajustó bien a un proyecto desarrollado por un único pasante, ya que no exige los roles ni las ceremonias de marcos más estructurados, ofreció visibilidad permanente del avance, limitó el trabajo en progreso para evitar dispersión y facilitó la rendición de cuentas frente al director del trabajo de grado y al equipo del vivero. El tablero se complementó con reuniones periódicas de seguimiento con el director para revisar avances, ajustar prioridades y validar entregables.
+
+\section{Metodología Específica para la Preparación y Análisis de Datos}
+
+Como las recomendaciones que entregó el sistema dependían directamente de la calidad de los datos que las alimentaban, esta fase se apoyó en \textbf{CRISP-DM} (\textit{Cross Industry Standard Process for Data Mining}), uno de los procesos más utilizados en proyectos con datos. CRISP-DM ordena el trabajo en etapas claras: primero entender el negocio, luego entender los datos, prepararlos, modelar, evaluar y finalmente desplegar.
+
+Se eligió este marco porque encajó con el recorrido del proyecto: primero hubo que entender cómo planificaba el vivero; después tocó explorar y limpiar más de diez años de registros históricos, tratando inconsistencias, datos faltantes y valores atípicos con criterios estadísticos; luego se entrenaron y compararon los modelos; y al final se integró todo al ERP. Tener esas etapas claramente definidas le dio orden y trazabilidad a una de las partes más largas y delicadas de todo el trabajo.
+
+\section{Metodología Específica para la Construcción y Validación del Modelo Predictivo}
+
+Para construir los modelos de proyección se siguió un \textbf{enfoque comparativo y experimental}. La idea fue entrenar varios modelos sobre cada serie de tiempo ---es decir, sobre cada combinación de variante y presentación comercial--- y seleccionar, en cada caso, el que mejor funcionara. Para la validación, los datos históricos se dividieron en una parte para entrenamiento y otra para prueba, y luego se compararon las proyecciones del modelo contra las ventas reales de un periodo que el modelo no conoció, usando métricas estándar de error de pronóstico: MAE, RMSE y MAPE. De esta forma se pudo demostrar con números, y no solo con argumentos, que el sistema proyectaba mejor que el método manual de promedios que el vivero usaba, que fue precisamente lo que buscó el objetivo de evaluación.

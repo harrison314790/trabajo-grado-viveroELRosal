@@ -1,0 +1,119 @@
+Este capítulo describe el desarrollo del proyecto siguiendo el programa de hitos definido para la pasantía, organizado en cinco fases. En el momento de redactar este documento se han completado las tres primeras ---el levantamiento y comprensión del negocio, la preparación de los datos y la construcción inicial del modelo predictivo--- y el trabajo se encuentra en la etapa de afinamiento de los modelos. Las fases de desarrollo e integración de los módulos al ERP y de pruebas y evaluación corresponden a los meses siguientes de la pasantía. A continuación se detalla lo realizado en cada fase.
+
+\section{Fase 1. Levantamiento y comprensión del negocio}
+
+La primera fase se centró en entender cómo planificaba el vivero antes de intervenir con cualquier modelo. Se realizaron varias sesiones de trabajo con el personal técnico y administrativo, en las que se caracterizó el proceso de planificación que la empresa venía usando y se recogieron los datos que no estaban sistematizados en el ERP sino en la experiencia del equipo.
+
+\subsection{El proceso de planificación existente}
+
+La planificación de producción se apoyaba en un archivo de Excel que el área de producción mantenía manualmente. Ese archivo cruzaba tres elementos: la venta del mes vencido, los tiempos que cada planta tardaba en la cadena reproductiva y un margen de error definido por la experiencia. El margen rondaba los ocho días, y se manejaba como regla que si una planta pasaba más de quince días sin trasplante, toda la producción se atrasaba. Revisar ese archivo fue clave, porque mostró la lógica con la que el vivero ya pensaba la producción y marcó el punto de partida que el sistema debía respetar y mejorar.
+
+\subsection{Los tiempos de la cadena reproductiva}
+
+Buena parte del conocimiento del negocio no estaba en el ERP, sino en un informe que elaboraba el área de producción. De ese informe, la hoja de tiempos resultó especialmente valiosa: registraba, para cada variante y presentación, cuántos días tardaba la planta en cada etapa hasta estar lista para la venta. Por ejemplo, para el croto amarillo se documentó que la matera 14 pasaba 60 días en semillero, 30 en endurecimiento y 40 hasta la venta, mientras que la bolsa 14 tardaba 85 días y la bolsa 50, 88 días. Estos tiempos son los que, más adelante, permitirán convertir una predicción de ventas en una recomendación concreta de cuándo y cuánto sembrar.
+
+En las mismas sesiones se parametrizaron las presentaciones comerciales de las dos especies piloto y se aclararon con el personal las particularidades que no eran evidentes en los datos, como la agrupación de esquejes por bolsa en algunas presentaciones del croto.
+
+\subsection{Acceso y exploración inicial del ERP}
+
+En paralelo se gestionó el acceso de solo lectura a la base de datos del ERP Manager, montada sobre PostgreSQL, que el vivero tenía en producción. Por tratarse de una base en producción, se acordó con el jefe de sistemas trabajar únicamente con consultas de consulta (\textit{SELECT}), sin ninguna operación que pudiera alterar los datos.
+
+La estructura de Manager no era evidente a primera vista, por lo que se partió del diccionario de datos del ERP y de varias consultas con el jefe de sistemas para entender qué tablas y campos correspondían a cada parte del negocio. Las ventas vivían en la tabla de movimientos \texttt{mngmcn}, los productos en \texttt{producto} y los tipos de documento en \texttt{mngtdc}. Un punto que requirió aclaración directa con el jefe fue el significado de los distintos tipos de documento: el sistema registraba no solo facturas de venta, sino también remisiones, devoluciones, ajustes de inventario y traslados, todos mezclados en la misma tabla. Se confirmó que las facturas electrónicas de tipo \texttt{FEEX} correspondían a las ventas de los vendedores externos, dato decisivo para delimitar qué movimientos contaban como venta real.
+
+Con esa comprensión se construyó la consulta que extrajo el histórico de los nueve productos de croto (las tres variantes ---amarillo, híbrido y victoria--- en sus tres presentaciones) para el periodo 2020--2025. La consulta unió las tres tablas mencionadas para traer, por cada movimiento, la fecha, el producto, el tipo y clase de documento, la cantidad y otros campos de control, y su resultado se exportó a un archivo plano para trabajarlo después sin volver a consultar la base de producción.
+
+\section{Fase 2. Preparación de los datos}
+
+Con los datos exportados comenzó la fase de limpieza, que resultó ser una de las más extensas y delicadas del proyecto, tal como se había anticipado. El archivo inicial contenía cerca de cincuenta y nueve mil registros, de los cuales solo una parte eran ventas reales.
+
+\subsection{Depuración de los movimientos}
+
+El primer filtro consistió en quedarse únicamente con los documentos de venta, identificados por su clase en el catálogo de tipos de documento, y descartar remisiones, ajustes y traslados, que no representan una venta a cliente. Durante esta depuración se detectó un comportamiento del ERP que, de no corregirse, habría duplicado todas las cifras: Manager registraba cada línea de factura dos veces, una como salida de inventario con el precio de venta y otra como entrada con precio cero, correspondiente a la contrapartida contable del costo. Al conservar solo la línea de salida se obtuvieron las cantidades reales vendidas.
+
+\subsection{Construcción de las series de tiempo}
+
+Una vez depurados los movimientos, se agruparon las ventas por producto y por mes para construir una serie de tiempo por cada combinación de variante y presentación. La Figura~\ref{fig:series_mensuales} muestra las seis series principales a lo largo del periodo analizado.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/series_mensuales.png}
+    \caption{Series mensuales de ventas por variante y presentación (2020--2025).}
+    \label{fig:series_mensuales}
+    \par\vspace{3pt}
+    {\footnotesize\textit{Fuente: Elaboración propia a partir de los datos del ERP.}}
+\end{figure}
+
+El análisis de volumen reveló un hallazgo importante: las presentaciones en bolsa 50 vendían muy poco ---algo más de doscientas unidades en seis años, frente a las decenas de miles de las bolsas 14---, con varios meses sin ninguna venta. Por su escaso volumen y la cantidad de ceros, estas presentaciones no ofrecían datos suficientes para construir un modelo de proyección confiable, de modo que se documentaron como caso aparte y el modelado se concentró en las seis series con volumen significativo.
+
+\subsection{Estacionalidad y valores atípicos}
+
+El examen de la estacionalidad confirmó que las ventas no se distribuían de forma uniforme a lo largo del año, sino que seguían un patrón que se repetía por temporadas, como se observa en la Figura~\ref{fig:estacionalidad}. Este comportamiento era justamente el tipo de regularidad que un modelo como SARIMA puede aprovechar.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\linewidth]{imagenes/estacionalidad.png}
+    \caption{Patrón estacional: venta promedio por mes del año.}
+    \label{fig:estacionalidad}
+    \par\vspace{3pt}
+    {\footnotesize\textit{Fuente: Elaboración propia.}}
+\end{figure}
+
+También se analizaron los valores atípicos de cada serie con dos criterios complementarios: la regla de las tres desviaciones estándar ---asociada a la campana de Gauss--- y el rango intercuartílico. El análisis distinguió dos tipos de anomalías con tratamientos distintos. Por un lado, los picos hacia arriba, generalmente pedidos especiales de un cliente grande en una sola factura, que podían recortarse al límite para que no distorsionaran el entrenamiento. Por otro, las caídas pronunciadas de abril de 2020 y mayo de 2021, que no eran errores sino meses reales sin despachos ---la cuarentena y el Paro Nacional---, y que por tanto requerían un criterio de imputación distinto al de un simple recorte superior.
+
+\section{Fase 3. Construcción y validación del modelo predictivo}
+
+Con las series ya construidas y entendidas se pasó a la construcción de los modelos. En lugar de intentar modelar las seis series a la vez, se adoptó una estrategia incremental: desarrollar y validar todo el flujo sobre una sola serie ---Victoria en bolsa 14, la de mayor volumen--- y luego replicarlo al resto. Esto permitió depurar el procedimiento antes de extenderlo.
+
+\subsection{Tratamiento de picos y partición de los datos}
+
+Sobre la serie seleccionada se aplicó el tratamiento de picos atípicos descrito en la fase anterior, recortando los valores que superaban el límite de tres desviaciones estándar, como ilustra la Figura~\ref{fig:picos}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\linewidth]{imagenes/picos_victoria.png}
+    \caption{Tratamiento de picos atípicos de la serie Victoria B14 con la regla de 3$\sigma$.}
+    \label{fig:picos}
+    \par\vspace{3pt}
+    {\footnotesize\textit{Fuente: Elaboración propia.}}
+\end{figure}
+
+Para la validación, los datos se dividieron respetando el orden temporal, como corresponde a una serie de tiempo: se entrenó con los años 2020 a 2024 y se reservaron los doce meses de 2025 como periodo de prueba, de modo que el modelo proyectara sobre un periodo que no había visto durante el entrenamiento.
+
+\subsection{Comparación de SARIMA y XGBoost}
+
+Sobre esa partición se entrenaron dos modelos. El primero, SARIMA, un modelo estadístico diseñado para capturar la estacionalidad; el segundo, XGBoost, un modelo de aprendizaje automático al que se le construyeron variables a partir de la serie: el mes del año, las ventas de uno, dos, tres y doce meses atrás, y una media móvil. El desempeño de ambos se midió sobre el periodo de prueba con tres métricas estándar de error de pronóstico: el error absoluto medio (MAE), la raíz del error cuadrático medio (RMSE) y el error porcentual absoluto medio (MAPE).
+
+La Tabla~\ref{tab:comparacion_modelos} resume los resultados obtenidos para la serie Victoria B14, y la Figura~\ref{fig:comparacion} muestra las proyecciones de ambos modelos frente a las ventas reales de 2025.
+
+\begin{table}[H]
+\centering
+\caption{Desempeño de los modelos en la serie Victoria B14 (periodo de prueba 2025)}
+\label{tab:comparacion_modelos}
+\begin{tabular}{l c c c}
+\toprule
+\textbf{Modelo} & \textbf{MAE} & \textbf{RMSE} & \textbf{MAPE} \\
+\midrule
+SARIMA  & 130,3 & 148,6 & 19,3\,\% \\
+XGBoost & 152,9 & 172,7 & 22,9\,\% \\
+\bottomrule
+\end{tabular}
+\par\vspace{3pt}
+{\footnotesize\textit{Fuente: Elaboración propia.}}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\linewidth]{imagenes/comparacion_modelos.png}
+    \caption{Victoria B14: proyección de cada modelo frente a la venta real de 2025.}
+    \label{fig:comparacion}
+    \par\vspace{3pt}
+    {\footnotesize\textit{Fuente: Elaboración propia.}}
+\end{figure}
+
+En esta primera aproximación, SARIMA obtuvo un mejor desempeño que XGBoost, con un error porcentual del 19,3\,\% frente al 22,9\,\%. El resultado es coherente con la literatura, que señala que SARIMA tiende a comportarse mejor cuando la estacionalidad es marcada, como ocurre en esta serie. Son cifras de un primer modelo sin afinar, que sirven como línea base sobre la cual mejorar.
+
+\section{Estado actual y trabajo en curso}
+
+Al momento de redactar este documento, el proyecto se encuentra en la etapa de afinamiento de los modelos. Las tres primeras fases del programa de hitos están completas: se caracterizó el negocio, se prepararon y limpiaron los datos y se construyó y validó una primera versión del modelo predictivo sobre la serie de mayor volumen. El trabajo actual se concentra en mejorar el desempeño de los modelos ---ajustando los parámetros de SARIMA a partir de las funciones de autocorrelación y ampliando las variables de XGBoost--- y en replicar el procedimiento al resto de las series con volumen suficiente.
+
+Las fases siguientes, correspondientes al desarrollo e integración de los módulos al ERP y a las pruebas y evaluación frente al método anterior, se abordarán en los meses restantes de la pasantía, junto con la incorporación de la lógica de la cadena reproductiva que convertirá las proyecciones de demanda en recomendaciones concretas de producción.
